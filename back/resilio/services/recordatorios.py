@@ -4,11 +4,11 @@ import logging
 from datetime import datetime, timedelta
 
 from flask import current_app
-from flask_mail import Message
 from sqlalchemy import func
 
-from ..extensions import db, mail
+from ..extensions import db
 from ..models import Evaluacion, Usuario
+from . import correo
 
 log = logging.getLogger(__name__)
 
@@ -42,8 +42,7 @@ def enviar_recordatorios(ahora=None):
             continue
         asunto, cuerpo = TEXTOS.get(u.idioma, TEXTOS["es"])
         try:
-            mail.send(Message(asunto, recipients=[u.email],
-                              body=cuerpo.format(nombre=u.nombre, url=base.rstrip("/") + "/test")))
+            correo.enviar(u.email, asunto, cuerpo.format(nombre=u.nombre, url=base.rstrip("/") + "/test"))
         except Exception:
             log.exception("No se pudo enviar el recordatorio al usuario %s", u.id)
             continue

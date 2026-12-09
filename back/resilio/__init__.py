@@ -32,6 +32,7 @@ def create_app(config=None):
         SESSION_COOKIE_SAMESITE="Lax",
         SESSION_COOKIE_SECURE=_flag("COOKIE_SECURE", "1"),
         APP_URL=os.getenv("APP_URL"),
+        RESEND_API_KEY=os.getenv("RESEND_API_KEY"),  # opcional: si no está, se usa MAIL_PASSWORD con smtp.resend.com
         MAIL_SERVER=os.getenv("MAIL_SERVER", "smtp.gmail.com"),
         MAIL_PORT=int(os.getenv("MAIL_PORT", 587)),
         MAIL_USE_TLS=_flag("MAIL_USE_TLS", "1"),

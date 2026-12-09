@@ -5,14 +5,14 @@ from datetime import datetime
 from flask_babel import gettext as _
 from flask import Blueprint, current_app, flash, redirect, render_template, request, session, url_for
 from flask_babel import get_locale
-from flask_mail import Message
 from itsdangerous import URLSafeTimedSerializer
 from sqlalchemy.exc import IntegrityError
 from werkzeug.security import check_password_hash, generate_password_hash
 
-from ..extensions import db, limiter, mail
+from ..extensions import db, limiter
 from ..i18n import COOKIE, IDIOMAS, poner_cookie
 from ..models import Usuario
+from ..services import correo
 from ..services.codigos import CodigoInvalido, resolver_codigo
 
 bp = Blueprint("auth", __name__)
@@ -139,15 +139,14 @@ def forgot_password():
         if usuario:
             token = _serializer().dumps({"u": usuario.id, "f": _huella(usuario)})
             reset_url = url_for("auth.reset_password", token=token, _external=True)
-            msg = Message("Restablecer Contraseña - Resilio", recipients=[email])
-            msg.body = (
+            cuerpo = (
                 f"Hola {usuario.nombre},\n\n"
                 f"Para restablecer tu contraseña, visita el siguiente enlace:\n{reset_url}\n\n"
                 "Si no realizaste esta solicitud, simplemente ignora este correo.\n\n"
                 "Saludos,\nEl equipo de Resilio\n"
             )
             try:
-                mail.send(msg)
+                correo.enviar(email, "Restablecer Contraseña - Resilio", cuerpo)
             except Exception:
                 current_app.logger.exception("No se pudo enviar el correo de recuperación")
         # Misma respuesta exista o no el email (evita enumerar usuarios)
