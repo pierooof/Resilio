@@ -6,3 +6,7 @@ CLAUDE.md
 # Documentación local
 /docs/
 *.mo
+
+# Notas locales (no subir)
+CREDENCIALES.txt
+MEJORAS.md
