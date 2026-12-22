@@ -19,57 +19,46 @@ def _borrador():
     return {int(k): v for k, v in (b.respuestas if b else {}).items()}
 
 
-def _paso(n=None):
-    """Contexto de la pantalla del test: pregunta n (1..total), o el envío si está todo respondido."""
-    preguntas = Pregunta.query.filter_by(es_activo=True).order_by(Pregunta.id).all()
-    total, borrador = len(preguntas), _borrador()
-    respondidas = sum(1 for p in preguntas if p.id in borrador)
-    if n is None:  # reanudar: primera sin responder
-        n = next((i for i, p in enumerate(preguntas, 1) if p.id not in borrador), total + 1)
-    if not 1 <= n <= total + 1:
-        abort(404)
-    ctx = dict(n=n, total=total, respondidas=respondidas, listo=n > total)
-    if n <= total:
-        pregunta = preguntas[n - 1]
-        ctx.update(pregunta=pregunta, texto=textos_preguntas()[pregunta.id], valor_actual=borrador.get(pregunta.id))
-    return ctx
+def _preguntas_activas():
+    return Pregunta.query.filter_by(es_activo=True).order_by(Pregunta.id).all()
 
 
 @bp.route("/test")
 @consentimiento_requerido
 def realizar_test():
-    return render_template("test.html", **_paso())
-
-
-@bp.route("/test/pregunta/<int:n>")
-@consentimiento_requerido
-def pregunta(n):
-    return render_template("_test_paso.html", **_paso(n))
+    textos, borrador = textos_preguntas(), _borrador()
+    preguntas = [{"id": p.id, "texto": textos[p.id], "valor": borrador.get(p.id)} for p in _preguntas_activas()]
+    return render_template(
+        "test.html", preguntas=preguntas, respondidas=sum(1 for p in preguntas if p["valor"])
+    )
 
 
 @bp.route("/test/responder", methods=["POST"])
 @consentimiento_requerido
 def responder():
-    preguntas = Pregunta.query.filter_by(es_activo=True).order_by(Pregunta.id).all()
+    """Autoguardado: fusiona en el borrador los campos pregunta_<id> marcados hasta ahora."""
+    ids = {p.id for p in _preguntas_activas()}
     try:
-        n, valor = int(request.form["n"]), int(request.form["valor"])
-        if not (1 <= n <= len(preguntas) and 1 <= valor <= 5):
+        nuevas = {}
+        for campo, valor in request.form.items():
+            if not campo.startswith("pregunta_"):
+                continue
+            pid, valor = int(campo.removeprefix("pregunta_")), int(valor)
+            if pid not in ids or not 1 <= valor <= 5:
+                raise ValueError
+            nuevas[str(pid)] = valor
+        if not nuevas:
             raise ValueError
-    except (KeyError, ValueError):
+    except ValueError:
         abort(400)
 
     b = db.session.get(TestBorrador, session["user_id"])
     if not b:
         b = TestBorrador(usuario_id=session["user_id"], respuestas={})
         db.session.add(b)
-    b.respuestas = {**b.respuestas, str(preguntas[n - 1].id): valor}  # reasignar: JSON no detecta mutaciones
+    b.respuestas = {**b.respuestas, **nuevas}  # reasignar: JSON no detecta mutaciones
     db.session.commit()
-
-    borrador = _borrador()
-    siguiente = n + 1 if n < len(preguntas) else next(
-        (i for i, p in enumerate(preguntas, 1) if p.id not in borrador), len(preguntas) + 1
-    )
-    return render_template("_test_paso.html", **_paso(siguiente))
+    return "", 204
 
 
 @bp.route("/procesar_test", methods=["POST"])

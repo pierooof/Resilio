@@ -1012,9 +1012,6 @@ button.logout-link { width: 100%; background: none; border: 0; font-family: inhe
 .btn-test:hover { transform: scale(1.01); box-shadow: 0 0 0 6px var(--accent-dim); }
 .btn-test:active { transform: scale(0.99); }
 .btn-test:disabled { opacity: 0.7; cursor: progress; }
-.btn-back { background: none; border: 1px solid var(--line); color: var(--ink); border-radius: var(--r-sm);
-                padding: 10px 16px; cursor: pointer; font: inherit; }
-.btn-back:hover { border-color: var(--accent); }
 .btn-sec { background: var(--surface-2); border: 1px solid var(--line); color: var(--ink); border-radius: var(--r-sm);
            padding: 8px 14px; cursor: pointer; font: inherit; font-size: 0.85rem; text-decoration: none; }
 .btn-sec:hover { border-color: var(--accent); }

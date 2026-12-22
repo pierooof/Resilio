@@ -74,10 +74,20 @@
             border-radius: var(--r);
             padding: clamp(22px, 4vw, 34px);
             margin-bottom: 18px;
-            transition: border-color 0.3s var(--ease);
+            scroll-margin: 90px 0 24px;
+            transition: border-color 0.3s var(--ease), opacity 0.45s var(--ease), transform 0.45s var(--ease),
+                        box-shadow 0.45s var(--ease);
         }
+
+        /* Con JavaScript: la pregunta activa manda y las demás se atenúan (todas visibles si no hay activa) */
+        #test-form.js:has(.activa) .question-card:not(.activa) { opacity: 0.4; transform: scale(0.97); }
+        @media (hover: hover) {
+            #test-form.js:has(.activa) .question-card:not(.activa):hover { opacity: 0.85; }
+        }
+        #test-form.js .question-card.activa { border-color: var(--accent); box-shadow: var(--shadow); }
         .question-card:focus-within { border-color: var(--fill-3); }
         .question-card.answered { border-color: var(--accent-dim); }
+        #test-form .btn-test { margin-top: 12px; scroll-margin: 90px 0 24px; }
 
         .question-number {
             display: block;
@@ -152,6 +162,13 @@
             transform: scale(1.04);
         }
 
+        @media (prefers-reduced-motion: no-preference) {
+            .option-label input:checked + .option-circle { animation: rebote 0.4s var(--ease); }
+            @keyframes rebote {
+                40% { transform: scale(1.18); box-shadow: 0 0 0 8px var(--accent-dim); }
+            }
+        }
+
         .option-label input:focus-visible + .option-circle {
             outline: 2px solid var(--accent-ink);
             outline-offset: 3px;
@@ -165,11 +182,8 @@
         }
         .option-label input:checked ~ .option-text { color: var(--accent-ink); font-weight: 600; }
 
-        .scale-legend { display: none; }
-
         @media (max-width: 520px) {
             .options-grid { gap: 6px; }
             .option-text { font-size: 0.66rem; }
         }
-    .paso-acciones { display: flex; gap: 12px; justify-content: space-between; margin-top: 20px; flex-wrap: wrap; }
     

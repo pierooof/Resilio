@@ -152,12 +152,12 @@ def test_procesar_test_guarda_y_historial_muestra_preguntas(client):
     assert "agotado/a en mi trabajo" in client.get("/historial").get_data(as_text=True)
 
 
-# ── Consentimiento y test por pasos (HTMX) ─────────────────────────────────────
+# ── Consentimiento y test con autoguardado (HTMX) ─────────────────────────────────────
 def test_sin_consentimiento_no_hay_test_y_el_next_es_interno(client):
     u = usuario(consentimiento=False)
     login(client)
     assert client.get("/test").headers["Location"] == "/consentimiento?next=/test"
-    assert client.post("/test/responder", data={"n": 1, "valor": 3}).status_code == 302
+    assert client.post("/test/responder", data={"pregunta_1": 3}).status_code == 302
     client.post("/consentimiento?next=//evil.com", data={})  # sin marcar: nada
     assert db.session.get(Usuario, u.id).consentimiento_fecha is None
     r = client.post("/consentimiento?next=//evil.com", data={"acepto": "1"})
@@ -165,36 +165,32 @@ def test_sin_consentimiento_no_hay_test_y_el_next_es_interno(client):
     assert db.session.get(Usuario, u.id).consentimiento_fecha is not None
 
 
-def test_test_por_pasos_guarda_borrador_y_reanuda(client):
+def test_test_autoguarda_borrador_y_reanuda(client):
     u = usuario()
     login(client)
-    assert "agotado/a mentalmente" in client.get("/test/pregunta/1").get_data(as_text=True)
-    sig = client.post("/test/responder", data={"n": 1, "valor": 4}).get_data(as_text=True)
-    assert "recuperar mi energía" in sig and 'name="n" value="2"' in sig
-    for n, valor in ((2, 5), (3, 2), (4, 1), (5, 3)):
-        client.post("/test/responder", data={"n": n, "valor": valor})
-    assert 'name="n" value="6"' in client.get("/test").get_data(as_text=True)  # reanuda en la 6
-    assert 'value="3" checked' in client.get("/test/pregunta/5").get_data(as_text=True)  # recuerda lo marcado
-    assert client.post("/test/responder", data={"n": 1, "valor": 6}).status_code == 400
-    assert client.post("/test/responder", data={"n": 13, "valor": 3}).status_code == 400
-    assert client.post("/test/responder", data={"n": "x", "valor": 3}).status_code == 400
-    assert client.get("/test/pregunta/99").status_code == 404
+    html = client.get("/test").get_data(as_text=True)
+    assert "agotado/a mentalmente" in html and html.count('role="radiogroup"') == 12 and "checked" not in html
+    assert client.post("/test/responder", data={"pregunta_1": 4}).status_code == 204
+    assert client.post("/test/responder", data={"pregunta_1": 2, "pregunta_5": 3}).status_code == 204  # corrige y añade
+    html = client.get("/test").get_data(as_text=True)
+    assert 'name="pregunta_1" value="2" checked' in html and 'name="pregunta_5" value="3" checked' in html
+    assert html.count("checked") == 2 and '<span id="respondidas">2</span>' in html
+    for malo in ({"pregunta_1": 6}, {"pregunta_13": 3}, {"pregunta_x": 3}, {"pregunta_1": "x"}, {}):
+        assert client.post("/test/responder", data=malo).status_code == 400
     assert Evaluacion.query.count() == 0
 
 
-def test_completar_por_pasos_y_enviar_desde_el_borrador(client):
+def test_completar_y_enviar_desde_el_borrador(client):
     u = usuario()
     login(client)
-    ultimo = None
     for n in range(1, 13):
-        ultimo = client.post("/test/responder", data={"n": n, "valor": 3}).get_data(as_text=True)
-    assert "/procesar_test" in ultimo and "Enviar Respuestas" in ultimo
+        client.post("/test/responder", data={f"pregunta_{n}": 3})
     client.set_cookie("lang", "ca")
     r = client.post("/procesar_test")  # las respuestas vienen del borrador
     ev = Evaluacion.query.one()
     assert r.headers["Location"] == f"/resultado/{ev.id}" and float(ev.puntuacion_total) == 3.0
     assert ev.consejos_data["lang"] == "ca"
-    assert client.get("/test").get_data(as_text=True).count('name="n" value="1"') == 1  # borrador borrado
+    assert "checked" not in client.get("/test").get_data(as_text=True)  # borrador borrado
 
 
 def test_resultado_solo_del_dueno_y_compara_con_la_anterior(client):
@@ -333,7 +329,7 @@ def test_preguntas_en_los_tres_idiomas(client):
     client.set_cookie("lang", "ca")
     ca = client.get("/test").get_data(as_text=True)
     assert "A la feina, em sento esgotat/ada mentalment" in ca and "traducció no oficial i no validada" in ca
-    assert "Atrás" not in client.get("/test/pregunta/2").get_data(as_text=True)  # el botón también se traduce
+    assert "Enviar Respuestas" not in ca  # el botón también se traduce
 
 
 def test_test_envia_idioma_y_consejos_estructurados(client):

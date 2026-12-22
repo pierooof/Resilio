@@ -3,8 +3,10 @@
 {% from "_marca.html" import logo %}
 {% block title %}{{ _("Resilio - Test BAT-12") }}{% endblock %}
 {% block head_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/test.css') }}">{% endblock %}
-{% block head_scripts %}<script src="{{ url_for('static', filename='js/htmx.min.js') }}" defer></script>{% endblock %}
+{% block head_scripts %}<script src="{{ url_for('static', filename='js/htmx.min.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/test.js') }}" defer></script>{% endblock %}
 {% block body_class %}test-page{% endblock %}
+
 {% block body_attrs %}hx-headers='{"X-CSRFToken": "{{ csrf_token() }}"}'{% endblock %}
 
 {% block body %}
@@ -29,9 +31,44 @@
         {% if get_locale()|string == 'ca' %}
         <p style="color: var(--muted); font-size: 0.85rem; margin: 12px 0;">{{ _("Estas preguntas son una traducción no oficial y no validada del BAT-12.") }}</p>
         {% endif %}
-        <div id="paso" aria-live="polite">
-            {% include "_test_paso.html" %}
-        </div>
+        {% set escala = [_("Nunca"), _("Raramente"), _("Algunas veces"), _("A menudo"), _("Siempre")] %}
+        {# Sin JavaScript el formulario se envía tal cual. #}
+        <form action="/procesar_test" method="POST" id="test-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="progress-bar">
+                <div class="progress-label">
+                    <span>{{ _("Progreso") }}</span>
+                    <span><span id="respondidas">{{ respondidas }}</span> / {{ preguntas|length }}</span>
+                </div>
+                <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="{{ preguntas|length }}" aria-valuenow="{{ respondidas }}">
+                    <div class="progress-fill neutral" style="width: {{ (respondidas / preguntas|length * 100)|round|int }}%;"></div>
+                </div>
+            </div>
+
+            {# htmx autoguarda el borrador en cada cambio (va en un div: en el <form> validaría los required y no enviaría) #}
+            <div hx-post="/test/responder" hx-trigger="change" hx-swap="none">
+            {% for p in preguntas %}
+            <div class="question-card" role="radiogroup" aria-labelledby="texto-{{ p.id }}">
+                <span class="question-number">{{ _("Pregunta") }} {{ loop.index }} {{ _("de") }} {{ preguntas|length }}</span>
+                <p class="question-text" id="texto-{{ p.id }}">{{ p.texto }}</p>
+                <div class="options-grid">
+                    {% for i in range(1, 6) %}
+                    <label class="option-label">
+                        <input type="radio" name="pregunta_{{ p.id }}" value="{{ i }}" {% if p.valor == i %}checked{% endif %} required>
+                        <span class="option-circle">{{ i }}</span>
+                        <span class="option-text">{{ escala[i - 1] }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+            </div>
+
+            <button type="submit" class="btn-test">
+                <i class="fas fa-check-circle" aria-hidden="true"></i>
+                <span>{{ _("Enviar Respuestas") }}</span>
+            </button>
+        </form>
         <p style="color: var(--muted); font-size: 0.75rem; margin-top: 24px;">{{ _("Cuestionario: Burnout Assessment Tool (BAT-12) de Schaufeli, Desart y De Witte (2020). Uso libre, más información en burnoutassessmenttool.be.") }}</p>
         
     </div>

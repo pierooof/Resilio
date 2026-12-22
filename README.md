@@ -174,7 +174,7 @@ Resilio/
 │   ├── static/               ← CSS, JS e imágenes
 │   └── templates/            ← Vistas HTML (Jinja2)
 │       ├── dashboards/       ← Paneles por rol (admin, hr, empleado, personal)
-│       ├── test.html         ← Cuestionario (una pregunta por pantalla)
+│       ├── test.html         ← Cuestionario (lista con avance automático)
 │       └── historial.html    ← Histórico de resultados
 ├── docs/screenshots/         ← Capturas del README
 ├── Estructura.txt
