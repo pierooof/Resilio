@@ -103,6 +103,42 @@
 
 .password-form { display: grid; gap: 8px; max-width: 360px; }
 .password-form label { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
-.password-form input { padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--r-sm);
-                       background: var(--surface-2); color: var(--ink); font: inherit; }
 .password-form button { justify-self: start; margin-top: 10px; }
+
+/* Campos (desplegable y contraseñas): mismo aspecto que los del login */
+.settings-container :is(select, input[type="password"]) {
+    padding: 10px 12px;
+    border: 1px solid var(--input-border);
+    border-radius: var(--r-sm);
+    background: var(--input-bg);
+    color: var(--ink);
+    transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.settings-container :is(select, input[type="password"]):focus {
+    outline: none;
+    border-color: var(--accent-ink);
+    box-shadow: 0 0 0 4px var(--accent-dim);
+}
+.settings-container select { min-width: 190px; cursor: pointer; }
+.settings-container input::placeholder { color: var(--muted); }
+
+.settings-section .setting-item { flex-wrap: wrap; gap: 12px 24px; }
+.setting-controls { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Lista desplegada con el estilo de la web. Sin soporte, queda la lista del sistema. */
+@supports (appearance: base-select) {
+    .settings-container select,
+    .settings-container select::picker(select) { appearance: base-select; }
+    .settings-container select::picker(select) {
+        margin-block: 6px;
+        padding: 4px;
+        border: 1px solid var(--input-border);
+        border-radius: var(--r-sm);
+        background: var(--surface-2);
+        box-shadow: var(--shadow);
+    }
+    .settings-container select::picker-icon { color: var(--muted); margin-inline-start: auto; }
+    .settings-container option { padding: 8px 12px; border-radius: 6px; color: var(--ink); cursor: pointer; }
+    .settings-container option:is(:hover, :focus) { background: var(--accent-dim); outline: none; }
+    .settings-container option:checked { color: var(--accent-ink); font-weight: 600; }
+}

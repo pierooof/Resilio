@@ -63,13 +63,15 @@
                 <label class="setting-title" for="semanas">{{ _("Recordatorios de evaluacion") }}</label>
                 <span class="setting-desc">{{ _("Recibe recordatorios para evaluar tu bienestar") }}</span>
             </div>
-            <select id="semanas" name="semanas">
-                <option value="0" {% if not usuario.recordatorio_semanas %}selected{% endif %}>{{ _("No recordarme") }}</option>
-                {% for w in cadencias %}
-                <option value="{{ w }}" {% if usuario.recordatorio_semanas == w %}selected{% endif %} >{{ _("Cada %(n)s semanas", n=w) }}</option>
-                {% endfor %}
-            </select>
-            <button type="submit" class="btn-sec">{{ _("Guardar") }}</button>
+            <div class="setting-controls">
+                <select id="semanas" name="semanas">
+                    <option value="0" {% if not usuario.recordatorio_semanas %}selected{% endif %}>{{ _("No recordarme") }}</option>
+                    {% for w in cadencias %}
+                    <option value="{{ w }}" {% if usuario.recordatorio_semanas == w %}selected{% endif %} >{{ _("Cada %(n)s semanas", n=w) }}</option>
+                    {% endfor %}
+                </select>
+                <button type="submit" class="btn-sec">{{ _("Guardar") }}</button>
+            </div>
         </form>
     </div>
 
@@ -107,8 +109,10 @@
                 <label class="setting-title" for="pw-eliminar">{{ _("Eliminar cuenta") }}</label>
                 <span class="setting-desc">{{ _("Elimina permanentemente tu cuenta y todos tus datos") }}</span>
             </div>
-            <input id="pw-eliminar" type="password" name="password" autocomplete="current-password" required>
-            <button type="submit" class="btn-danger"><span>{{ _("Eliminar Cuenta") }}</span></button>
+            <div class="setting-controls">
+                <input id="pw-eliminar" type="password" name="password" autocomplete="current-password" placeholder="{{ _('Contraseña actual') }}" required>
+                <button type="submit" class="btn-danger"><span>{{ _("Eliminar Cuenta") }}</span></button>
+            </div>
         </form>
     </div>
 </div>
