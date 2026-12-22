@@ -171,7 +171,7 @@
 
     /* Leer variables CSS para que los gráficos respeten el tema activo */
     const styles    = getComputedStyle(document.documentElement);
-    const neonGreen = styles.getPropertyValue('--accent').trim()   || '#49f3be';
+    const neonGreen = styles.getPropertyValue('--accent').trim()   || '#5CB79A';
     const coralRed  = styles.getPropertyValue('--danger').trim()    || '#f34949';
     const yellow    = styles.getPropertyValue('--warn').trim()       || '#f3c949';
     const textSec   = styles.getPropertyValue('--muted').trim() || '#888888';
@@ -188,7 +188,7 @@
                         label: {{ _("Evaluaciones")|tojson }},
                         data: trendData.map(d => d.total),
                         borderColor: neonGreen,
-                        backgroundColor: 'rgba(73,243,190,0.12)',
+                        backgroundColor: 'rgba(92, 183, 154,0.12)',
                         tension: 0.35,
                         fill: true,
                         borderWidth: 2.5

@@ -1151,3 +1151,6 @@ msgstr ""
 msgid "Comenzar Evaluacion"
 msgstr "Començar avaluació"
 
+
+msgid "Detecta y previene el burnout con el test BAT-12 y consejos personalizados."
+msgstr "Detecta i prevé l'esgotament professional amb el test BAT-12 i consells personalitzats."

@@ -15,8 +15,8 @@ document.addEventListener('DOMContentLoaded', function () {
     new Chart(document.getElementById({{ canvas_id|tojson }}).getContext('2d'), {
         type: 'line',
         data: { labels: etiquetas, datasets: [
-            { label: {{ _("Puntuación")|tojson }}, data: puntos, borderColor: '#49f3be',
-              backgroundColor: 'rgba(73, 243, 190, 0.2)', borderWidth: 2, tension: 0.25 },
+            { label: {{ _("Puntuación")|tojson }}, data: puntos, borderColor: '#5CB79A',
+              backgroundColor: 'rgba(92, 183, 154, 0.2)', borderWidth: 2, tension: 0.25 },
             linea({{ UMBRAL_MEDIO }}, '#f0b429', {{ _("En riesgo")|tojson }}),
             linea({{ UMBRAL_ALTO }}, '#ff4757', {{ _("Burnout severo")|tojson }})
         ] },

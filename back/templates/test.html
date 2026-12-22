@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 
+{% from "_marca.html" import logo %}
 {% block title %}{{ _("Resilio - Test BAT-12") }}{% endblock %}
 {% block head_css %}<link rel="stylesheet" href="{{ url_for('static', filename='css/paginas/test.css') }}">{% endblock %}
 {% block head_scripts %}<script src="{{ url_for('static', filename='js/htmx.min.js') }}" defer></script>{% endblock %}
@@ -11,7 +12,7 @@
     <div class="test-container">
         
         <div class="test-top">
-            <a class="brand" href="/dashboard">Resilio</a>
+            <a class="brand" href="/dashboard">{{ logo() }}</a>
             {% include "_idioma.html" %}
         </div>
 

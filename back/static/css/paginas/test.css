@@ -13,18 +13,8 @@
             margin-bottom: clamp(32px, 6vw, 64px);
         }
 
-        .test-top .brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-family: var(--font-display);
-            font-weight: 800;
-            font-size: 1.25rem;
-            letter-spacing: -0.04em;
-            color: var(--ink);
-            text-decoration: none;
-        }
-        .test-top .brand::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+        .test-top .brand { display: inline-flex; color: var(--ink); }
+        .test-top .brand .logo-h { height: 44px; aspect-ratio: 1030 / 414; }
 
         .test-header { margin-bottom: 36px; }
 

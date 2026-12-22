@@ -1,4 +1,5 @@
 {% extends "layout.html" %}
+{% from "_marca.html" import ico %}
 {% from "_consejos.html" import consejos %}
 {% from "_tendencia.html" import tendencia as grafico_tendencia %}
 {% block head_scripts %}
@@ -20,7 +21,7 @@
     <!-- Tarjetas con las métricas principales de la evaluación -->
     <div class="stat-card">
         <div class="stat-icon green">
-            <i class="fas fa-brain"></i>
+            {{ ico("pulso") }}
         </div>
         <div class="stat-value">{{ evaluacion.puntuacion_total }}</div>
         <div class="stat-label">{{ _("Puntuacion Global · sobre 5") }}</div>
@@ -28,7 +29,7 @@
 
     <div class="stat-card">
         <div class="stat-icon red">
-            <i class="fas fa-fire"></i>
+            {{ ico("agotamiento") }}
         </div>
         <div class="stat-value">{{ evaluacion.dim_agotamiento }}</div>
         <div class="stat-label">{{ _("Agotamiento") }}</div>
@@ -36,7 +37,7 @@
 
     <div class="stat-card">
         <div class="stat-icon yellow">
-            <i class="fas fa-user-slash"></i>
+            {{ ico("distancia") }}
         </div>
         <div class="stat-value">{{ evaluacion.dim_distanciamiento }}</div>
         <div class="stat-label">{{ _("Distanciamiento") }}</div>
@@ -44,7 +45,7 @@
 
     <div class="stat-card">
         <div class="stat-icon green">
-            <i class="fas fa-lightbulb"></i>
+            {{ ico("cognitivo") }}
         </div>
         <div class="stat-value">{{ evaluacion.dim_cognitivo }}</div>
         <div class="stat-label">{{ _("Deterioro Cognitivo") }}</div>
@@ -188,9 +189,9 @@
                 datasets: [{
                     label: {{ _("Nivel de burnout")|tojson }},
                     data: [dataAgotamiento, dataDistanciamiento, dataCognitivo, dataEmocional],
-                    backgroundColor: 'rgba(73, 243, 190, 0.2)',
-                    borderColor: '#49f3be',
-                    pointBackgroundColor: '#49f3be',
+                    backgroundColor: 'rgba(92, 183, 154, 0.2)',
+                    borderColor: '#5CB79A',
+                    pointBackgroundColor: '#5CB79A',
                     pointBorderColor: '#fff',
                     borderWidth: 2
                 }]

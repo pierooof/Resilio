@@ -2,7 +2,7 @@
 =================================================================
 RESILIO · Sistema de estilos
 Concepto: "Resiliencia = pulso". Todo está quieto y preciso salvo
-una señal: un latido lento (logo, puntuación, vacíos). Verbo de
+una señal: un latido lento (puntuación, vacíos). Verbo de
 movimiento: respirar (ease suave, 300-500 ms, escalas <= 1.02).
 
 Orden: 1 tokens · 2 base · 3 auth · 4 shell · 5 componentes ·
@@ -22,26 +22,27 @@ y --accent-ink (texto); igual para --warn y --danger.
     color-scheme: dark;
 
     /* Roles */
-    --ground: #0a0e0d;
-    --surface: #111716;
-    --surface-2: #172120;
-    --ink: #eef4f1;
-    --muted: #93a39e;          /* AA sobre ground y surface */
-    --line: rgba(238, 244, 241, 0.09);
-    --accent: #49f3be;         /* relleno */
-    --accent-ink: #49f3be;     /* texto/borde sobre ground */
-    --on-accent: #04140e;
-    --warn: #f3c949;
-    --warn-ink: #f3c949;
-    --danger: #ff6b66;
-    --danger-ink: #ff6b66;
-    --accent-dim: rgba(73, 243, 190, 0.12);
-    --warn-dim: rgba(243, 201, 73, 0.13);
-    --danger-dim: rgba(255, 107, 102, 0.13);
-    --fill-1: rgba(238, 244, 241, 0.035);
-    --fill-2: rgba(238, 244, 241, 0.07);
-    --fill-3: rgba(238, 244, 241, 0.12);
-    --input-bg: #0d1312;
+    --ground: #0e1915;
+    --surface: #14231d;
+    --surface-2: #1c3128;
+    --ink: #FBF6EC;
+    --muted: #9fb2a8;          /* AA sobre ground y surface */
+    --line: rgba(251, 246, 236, 0.10);
+    --accent: #5CB79A;         /* relleno */
+    --accent-ink: #5CB79A;     /* texto/borde sobre ground */
+    --on-accent: #0c1b15;
+    --warn: #EBC056;
+    --warn-ink: #EBC056;
+    --danger: #F27F73;
+    --danger-ink: #F27F73;
+    --marca-rayos: #5CB79A;
+    --accent-dim: rgba(92, 183, 154, 0.14);
+    --warn-dim: rgba(235, 192, 86, 0.13);
+    --danger-dim: rgba(242, 127, 115, 0.14);
+    --fill-1: rgba(251, 246, 236, 0.035);
+    --fill-2: rgba(251, 246, 236, 0.07);
+    --fill-3: rgba(251, 246, 236, 0.12);
+    --input-bg: #101e19;
     --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 20px 50px -24px rgba(0, 0, 0, 0.8);
 
     /* Forma y escala */
@@ -57,34 +58,35 @@ y --accent-ink (texto); igual para --warn y --danger.
     --t4: clamp(1.7rem, 1.3rem + 1.8vw, 2.6rem);
     --t6: clamp(2.4rem, 1.6rem + 3.6vw, 4.2rem);
 
-    --input-border: rgba(238, 244, 241, 0.14);
+    --input-border: rgba(251, 246, 236, 0.16);
 }
 
 [data-theme="light"] {
     color-scheme: light;
 
-    --ground: #f3f6f4;
-    --surface: #ffffff;
-    --surface-2: #eaf0ed;
-    --ink: #0f1a17;
-    --muted: #55645f;
-    --line: rgba(15, 26, 23, 0.11);
-    --accent: #0a8c67;
-    --accent-ink: #067255;
-    --on-accent: #ffffff;
+    --ground: #FBF6EC;
+    --surface: #FFFDF8;
+    --surface-2: #F1EADB;
+    --ink: #1F3A31;
+    --muted: #5b6b62;
+    --line: rgba(31, 58, 49, 0.12);
+    --accent: #2E7D64;
+    --accent-ink: #1F6A53;
+    --on-accent: #FFFFFF;
     --warn: #c98f00;
     --warn-ink: #8a6100;
     --danger: #d23a35;
     --danger-ink: #b42823;
-    --accent-dim: rgba(10, 140, 103, 0.11);
+    --marca-rayos: #5CB79A;
+    --accent-dim: rgba(46, 125, 100, 0.11);
     --warn-dim: rgba(201, 143, 0, 0.13);
     --danger-dim: rgba(210, 58, 53, 0.1);
-    --fill-1: rgba(15, 26, 23, 0.03);
-    --fill-2: rgba(15, 26, 23, 0.06);
-    --fill-3: rgba(15, 26, 23, 0.11);
-    --input-bg: #f3f6f4;
+    --fill-1: rgba(31, 58, 49, 0.035);
+    --fill-2: rgba(31, 58, 49, 0.07);
+    --fill-3: rgba(31, 58, 49, 0.12);
+    --input-bg: #FBF6EC;
     --shadow: 0 1px 2px rgba(15, 26, 23, 0.04), 0 18px 40px -26px rgba(15, 26, 23, 0.35);
-    --input-border: rgba(15, 26, 23, 0.2);
+    --input-border: rgba(31, 58, 49, 0.22);
 }
 
 /* =============================================
@@ -235,30 +237,13 @@ body.auth-page {
     opacity: 0.14;
 }
 
-.auth-brand .brand-mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: 1.35rem;
-    letter-spacing: -0.03em;
-}
-.auth-brand .brand-mark::before {
-    content: "";
-    width: 11px;
-    height: 11px;
-    border-radius: 50%;
-    background: var(--accent);
-}
+.auth-brand .brand-mark { display: block; align-self: flex-start; width: auto; height: clamp(44px, 5vw, 60px); aspect-ratio: 1030 / 414; color: var(--ink); }
 
-.auth-brand .brand-word {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(3.6rem, 11vw, 10rem);
-    letter-spacing: -0.065em;
-    line-height: 0.82;
-    margin-left: -0.04em;
+.auth-brand .brand-symbol {
+    align-self: center;
+    width: auto;
+    height: clamp(180px, 34vh, 340px);
+    aspect-ratio: 340 / 416;
     color: var(--ink);
 }
 
@@ -417,24 +402,34 @@ body.auth-page {
 .sidebar .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
     padding: 0 12px;
     margin-bottom: 40px;
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    color: var(--ink);
+    text-decoration: none;
+}
+.sidebar .logo .logo-h { height: 48px; width: auto; aspect-ratio: 1030 / 414; }
+.sidebar .logo .logo-mini { display: none; }
+
+/* Marca (templates/_marca.html): logo oficial. El cuerpo toma el color de texto (--ink: crema en oscuro,
+   verde bosque en claro) y los rayos --marca-rayos, igual que los SVG de img/marca/logo/. */
+.marca, .logo-h {
+    flex: none;
+    width: auto;
+    overflow: visible;
     color: var(--ink);
 }
+.marca { height: 1.55em; aspect-ratio: 340 / 416; }
 
-/* El pulso: punto + anillo que respira */
-.sidebar .logo::before {
-    content: "";
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 0 0 var(--accent);
+/* Iconos de marca (sprite img/marca/iconos.svg) */
+.ico {
+    width: 1.25em;
+    height: 1.25em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
 }
 
 .sidebar ul { list-style: none; display: grid; gap: 2px; }
@@ -849,7 +844,6 @@ button.logout-link { width: 100%; background: none; border: 0; font-family: inhe
         to { opacity: 1; transform: none; }
     }
 
-    .sidebar .logo::before { animation: pulso 6s var(--ease) infinite; }
     .score-circle::after { animation: anillo 6s var(--ease) infinite; }
 
     .dynamic-content > *,
@@ -901,8 +895,9 @@ button.logout-link { width: 100%; background: none; border: 0; font-family: inhe
     :root, [data-theme] { --sidebar-width: 68px; }
 
     .sidebar { padding: 18px 8px; }
-    .sidebar .logo { justify-content: center; padding: 0; font-size: 0; margin-bottom: 28px; }
-    .sidebar .logo::before { width: 12px; height: 12px; }
+    .sidebar .logo { justify-content: center; padding: 0; margin-bottom: 28px; }
+    .sidebar .logo .logo-h { display: none; }
+    .sidebar .logo .logo-mini { display: block; height: 38px; }
     .sidebar ul li a,
     .logout-link { justify-content: center; padding: 13px 8px; }
     .sidebar ul li a span,

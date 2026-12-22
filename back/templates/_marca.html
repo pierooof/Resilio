@@ -1,0 +1,15 @@
+{# Marca Resilio (logo oficial, ver static/img/marca/logo/). Sprite marca.svg (fuera del HTML, como iconos.svg).
+   El cuerpo usa currentColor (por defecto --ink: crema en oscuro, verde bosque en claro) y los rayos --marca-rayos. #}
+{% macro marca(clase="marca") -%}
+<svg class="{{ clase }}" viewBox="0 0 340 416" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='img/marca/marca.svg') }}#simbolo" width="340" height="416"/></svg>
+{%- endmacro %}
+
+{# Logo horizontal completo (símbolo + palabra) en las proporciones oficiales. #}
+{% macro logo(clase="logo-h") -%}
+<svg class="{{ clase }}" viewBox="0 0 1030 414" role="img" aria-label="Resilio" focusable="false"><use href="{{ url_for('static', filename='img/marca/marca.svg') }}#logo" width="1030" height="414"/></svg>
+{%- endmacro %}
+
+{# Icono del sprite static/img/marca/iconos.svg: pulso, agotamiento, distancia, cognitivo, emocional #}
+{% macro ico(nombre) -%}
+<svg class="ico" aria-hidden="true" focusable="false"><use href="{{ url_for('static', filename='img/marca/iconos.svg') }}#{{ nombre }}"/></svg>
+{%- endmacro %}

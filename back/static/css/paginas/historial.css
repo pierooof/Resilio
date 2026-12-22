@@ -226,8 +226,8 @@
 
     .consejos-historial-wrapper .consejo-card {
         flex: 1 1 200px; /* Se ajustan al ancho disponible */
-        background: linear-gradient(135deg, rgba(73, 243, 190, 0.08), rgba(73, 243, 190, 0.02));
-        border: 1px solid rgba(73, 243, 190, 0.3);
+        background: linear-gradient(135deg, rgba(92, 183, 154, 0.08), rgba(92, 183, 154, 0.02));
+        border: 1px solid rgba(92, 183, 154, 0.3);
         border-radius: var(--r-sm);
         padding: 16px;
         transition: transform 0.3s ease;
@@ -235,7 +235,7 @@
 
     .consejos-historial-wrapper .consejo-card:hover {
         transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(73, 243, 190, 0.15);
+        box-shadow: 0 5px 15px rgba(92, 183, 154, 0.15);
     }
 
     .consejos-historial-wrapper .consejo-card h4 {

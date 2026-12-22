@@ -1,11 +1,12 @@
 {% extends "base.html" %}
 
 {% block body_class %}dashboard-body{% endblock %}
+{% from "_marca.html" import marca, logo %}
 
 {% block body %}
     <a class="skip-link" href="#main">{{ _("Saltar al contenido") }}</a>
     <nav class="sidebar" aria-label="{{ _('Principal') }}">
-        <div class="logo">Resilio</div>
+        <a class="logo" href="/dashboard" aria-label="Resilio">{{ logo("logo-h") }}{{ marca("logo-mini") }}</a>
         <ul>
     <li>
         <a href="/dashboard" class="{% if request.path == '/dashboard' %}active{% endif %}" {% if request.path == '/dashboard' %}aria-current="page"{% endif %}>

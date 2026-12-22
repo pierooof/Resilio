@@ -1,6 +1,9 @@
 <div align="center">
 
-<img src="back/static/img/resilio-logo-sinfondo.png" alt="Resilio" width="160">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="back/static/img/marca/logo/resilio-horizontal-negativo.svg">
+  <img src="back/static/img/marca/logo/resilio-horizontal.svg" alt="Resilio" width="260">
+</picture>
 
 # Resilio — Plataforma de Detección del Burnout
 

@@ -70,7 +70,7 @@
                 <tr>
                     <td>
                         <div class="user-info-cell">
-                            <div class="user-avatar" style="background:{{ ['#49f3be','#f3c949','#4facfe','#f34949','#a78bfa'][loop.index0 % 5] }};">{{ u.nombre[0].upper() }}</div>
+                            <div class="user-avatar" style="background:{{ ['#5CB79A','#f3c949','#4facfe','#f34949','#a78bfa'][loop.index0 % 5] }};">{{ u.nombre[0].upper() }}</div>
                             <div>
                                 <div class="user-name">{{ u.nombre }} {{ u.apellidos or '' }}</div>
                                 <div class="user-email">{{ u.email }}</div>
@@ -416,8 +416,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 {
                     label: {{ _("Evaluaciones totales")|tojson }},
                     data: trendData.map(d => d.total),
-                    backgroundColor: 'rgba(73,243,190,0.2)',
-                    borderColor: '#49f3be', borderWidth: 2, borderRadius: 6, type: 'bar'
+                    backgroundColor: 'rgba(92, 183, 154,0.2)',
+                    borderColor: '#5CB79A', borderWidth: 2, borderRadius: 6, type: 'bar'
                 },
                 {
                     label: {{ _("Riesgo alto")|tojson }},
