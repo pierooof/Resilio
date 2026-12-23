@@ -59,6 +59,9 @@ def create_app(config=None):
     i18n.compilar_traducciones()
     i18n.babel.init_app(app, locale_selector=i18n.seleccionar_idioma, default_translation_directories=i18n.DIRECTORIO)
 
+    # navegadores y buscadores piden /favicon.ico en la raíz aunque la página declare otro
+    app.add_url_rule("/favicon.ico", "favicon", lambda: app.send_static_file("img/marca/favicon.ico"))
+
     from .blueprints import admin, auth, cuenta, dashboard, hr, test
     for modulo in (auth, dashboard, admin, test, cuenta, hr, i18n):
         app.register_blueprint(modulo.bp)

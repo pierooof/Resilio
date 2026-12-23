@@ -381,3 +381,9 @@ def test_dashboards_por_rol_y_exports(client):
     assert csv_.mimetype == "text/csv" and "emp@x.com" in csv_.get_data(as_text=True)
     informe = c.get("/admin/informe_global")
     assert informe.status_code == 200 and "Error al" not in informe.get_data(as_text=True)
+
+
+def test_favicon_en_la_raiz(client):
+    r = client.get("/favicon.ico")
+    assert r.status_code == 200 and r.data[:4] == b"\x00\x00\x01\x00"  # cabecera ICO
+    assert 'href="/favicon.ico"' in client.get("/login").get_data(as_text=True)
